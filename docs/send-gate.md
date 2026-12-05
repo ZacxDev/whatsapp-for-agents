@@ -87,9 +87,9 @@ approved the text. So the correction happens while it is still a draft:
 - **with an attachment** → the body is a **cover note** of at most
   **`MAX_COVER_NOTE_CHARS = 150`**, and the detail belongs in the file.
 
-Calibrated, not guessed — measured over the operator's own **815** sent messages
-with prose: **median 17 chars, p90 72, p95 114, p99 257**, and only **4/815
-(0.5%)** over 300. A body above the ceiling is not a shorter version of how a
+Calibrated, not guessed — measured over a real sample of sent messages with
+prose: typical replies are a few dozen characters, and only a fraction of a
+percent run over 300. A body above the ceiling is not a shorter version of how a
 person writes; it is a different medium.
 
 There is also a per-draft attachment cap (**`MAX_DRAFT_ATTACHMENT_BYTES = 8 MiB`**),

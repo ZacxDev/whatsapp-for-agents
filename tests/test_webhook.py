@@ -86,7 +86,7 @@ class TestEventType(unittest.TestCase):
 
 
 class TestDedupeKey(unittest.TestCase):
-    def payload(self, msg_id="ABC", chat="5491155554444@s.whatsapp.net"):
+    def payload(self, msg_id="ABC", chat="12025550142@s.whatsapp.net"):
         return {"type": "Message", "event": {"Info": {"ID": msg_id, "Chat": chat}}}
 
     def test_message_key_is_stable(self):

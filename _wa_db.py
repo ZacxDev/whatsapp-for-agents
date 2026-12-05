@@ -838,12 +838,12 @@ class WaDB:
     # NAMING A CHAT ON THE READ PATH.
     #
     # 🔴 FOR A DM THE NAME IS THE COUNTERPART'S, AND `chats.display_name` IS NOT
-    # IT. Measured on a real archive of 103 DMs: `chats.display_name` is written by
+    # IT. Measured on a real archive: `chats.display_name` is written by
     # `consumer._handle_message` from the SENDER's push name, and on a `from_me`
     # message that push name is OUR OWN — the stored event carries our push name
     # while `Info.Chat` is the counterpart. So any DM we have written to can be
-    # labelled with our own name: the busiest chat in that archive (1,207 messages)
-    # read OUR name, and a 42-in/42-out chat whose counterpart's OWN messages name
+    # labelled with our own name: a busy chat in that archive read OUR name, and
+    # a two-way chat whose counterpart's OWN messages name
     # them something else read OUR name too. (Counterparts' own names are chat
     # content and are not repeated here.) A wrong name is worse than no name, so
     # the sources below are ordered by how directly they belong to the COUNTERPART,

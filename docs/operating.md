@@ -22,7 +22,7 @@ python3 consumer.py stats --json                 # row counts + newest message
 python3 consumer.py reparse-history --account 15550000001@s.whatsapp.net
 
 python3 consumer.py allowlist list
-python3 consumer.py allowlist add '120363123456789012@g.us' --note "family"
+python3 consumer.py allowlist add '120363123456789012@g.us' --note "contractor"
 python3 consumer.py allowlist remove '120363123456789012@g.us'
 ```
 
