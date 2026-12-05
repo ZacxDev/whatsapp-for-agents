@@ -189,9 +189,9 @@ The archive is built for the messy parts, each of which is documented in `docs/`
 
 Chats in a DM were being named after the **wrong person** — and the wrong person was
 *us*. The ingest stamps the *sender's* push name onto the *chat*, and on a message
-you sent, the sender is you. Measured on a real archive of 103 DMs: only 13 were
-named, and 2 were wrong — the busiest chat in the archive (1,207 messages) was
-labelled with the owner's own name. A naive "join to the contacts table" would have
+you sent, the sender is you. Measured on a real archive: few DMs were named at
+all, and some of those names were wrong — a busy chat was labelled with the
+account owner's own push name. A naive "join to the contacts table" would have
 re-shipped exactly that wrong name.
 
 `_wa_db._resolve_chat_name()` now orders its sources by how directly each belongs to

@@ -34,9 +34,9 @@ that row's `error` column and the raw data survives for a later re-parse.
 
 This is not theoretical. The **first parser read the wrong level of the payload**
 — `event.conversations` instead of `event.Data.conversations` — and reported
-**zero** conversations in payloads that together carried **3,755 messages**.
-Nothing was lost, because the raw JSON had been stored verbatim. Had it been
-parsed in-flight, all 3,755 messages would have been gone.
+**zero** conversations in payloads that together carried **thousands of
+messages**. Nothing was lost, because the raw JSON had been stored verbatim. Had
+it been parsed in-flight, every one of those messages would have been gone.
 
 ## The history payload shape
 
@@ -121,8 +121,7 @@ It walks every stored `history_syncs` payload and re-runs the ingest path.
   history rows. Without it those rows keep a NULL sender rather than naming the
   recipient as the author (see `_wa_parse.from_web_message`).
 
-Measured: **3,755 / 3,755 recovered**, giving an archive spanning back to
-2024-01-09.
+Measured: **every stored message recovered**, none lost.
 
 ⚠ **History contributes TEXT, not media.** The payload has no bytes, and
 attachments for historical messages are not fetched — so `attachments` stays at 0

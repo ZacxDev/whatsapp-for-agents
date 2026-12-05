@@ -27,8 +27,8 @@ except ImportError:  # pragma: no cover
 import consumer as C  # noqa: E402
 
 GROUP = "120363123456789012@g.us"
-DM = "5491155554444@s.whatsapp.net"
-OTHER_DM = "5491155555555@s.whatsapp.net"
+DM = "12025550142@s.whatsapp.net"
+OTHER_DM = "12025550143@s.whatsapp.net"
 
 
 class Inline:
@@ -373,14 +373,14 @@ class TestHistorySync(Base):
 
     def test_real_conversation_fields_name_the_chat(self):
         """`displayName`/`username`, not `name`/`subject` — the field the first
-        parser read did not exist, which left all 119 live chats unnamed."""
+        parser read did not exist, which left every live chat unnamed."""
         payload = {"type": "HistorySync", "event": {"Data": {"syncType": 3,
             "conversations": [{"ID": "19990000004@lid",
-                               "displayName": "lorenauchoffen",
-                               "username": "lorenauchoffen", "messages": []}]}}}
+                               "displayName": "example.handle",
+                               "username": "example.handle", "messages": []}]}}}
         self.ingest_one(payload)
         self.assertEqual(self.db.chat_labels["19990000004@lid"],
-                         ("lorenauchoffen", "lorenauchoffen"))
+                         ("example.handle", "example.handle"))
 
     def test_pn_lid_mapping_is_applied_before_messages(self):
         """The map is WhatsApp stating two addresses are one human."""

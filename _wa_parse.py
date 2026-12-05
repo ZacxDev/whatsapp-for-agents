@@ -101,7 +101,7 @@ _KIND_ALIAS = {
 def normalize_jid(value: str | None) -> str | None:
     """Strip a DEVICE suffix, keep the server.
 
-    whatsmeow reports e.g. `5491155554444.0:52@s.whatsapp.net`. The `:52` is a
+    whatsmeow reports e.g. `12025550142.0:52@s.whatsapp.net`. The `:52` is a
     device id and the `.0` an agent id; neither identifies a person. Group JIDs
     (`1203...-123...@g.us`) contain `-` but never `.`, so the `.` rule is gated on
     the PN server to avoid mangling them.
@@ -201,8 +201,8 @@ def parse_timestamp(value) -> datetime | None:
         # 🔴 A NUMERIC STRING IS AN EPOCH, NOT AN ISO DATE — and this case is not
         # hypothetical: protojson renders int64 fields as STRINGS, so a history
         # row can arrive as `"messageTimestamp": "1794247443"`. Without this branch
-        # `fromisoformat` raises, the caller falls back to `now()`, and 3,755
-        # backfilled messages all get today's timestamp while looking fine.
+        # `fromisoformat` raises, the caller falls back to `now()`, and every
+        # backfilled message gets today's timestamp while looking fine.
         if text.isdigit():
             return parse_timestamp(int(text))
         # Python < 3.11 chokes on a trailing Z for fromisoformat.
@@ -396,7 +396,7 @@ def history_conversations(payload: dict) -> list[dict]:
 
     🔴 THE SHAPE IS `event.Data.conversations` — NOT `event.conversations`.
     The first parser looked only at the top level and therefore counted ZERO
-    conversations in every payload, including the ones carrying 3,755 messages.
+    conversations in every payload, including ones carrying thousands of messages.
     Measured on real data: `event` holds exactly `{Data, Notification}`, and the
     conversations live one level down inside `Data`, alongside `syncType`.
 

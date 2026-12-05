@@ -59,7 +59,7 @@ class TestTheOrder(unittest.TestCase):
     def test_a_wire_push_name_outranks_every_stored_column(self):
         """An incoming message names the counterpart; the stored columns do not.
 
-        Live 2026-11-13, a 42-in / 42-out chat: `chats.display_name` AND
+        Live 2026-11-13, a two-way chat: `chats.display_name` AND
         `contacts.push_name` both read `'Our Own Push Name'` (our own push name, written by a
         `from_me` message) while the counterpart's OWN messages name them
         something else. Shipping `Our Own Push Name` there would be a confidently wrong
@@ -73,7 +73,7 @@ class TestTheOrder(unittest.TestCase):
             "Their Wire Name")
 
     def test_the_contact_row_outranks_the_chats_own_columns(self):
-        """THE REGRESSION PIN. Live, the busiest chat in the archive (1,207 messages):
+        """THE REGRESSION PIN. Live, a busy chat in the archive:
         `chats.display_name` is `'Our Own Push Name'` (ours) while the counterpart's own
         message carries their name. Before this change `conversations()`
         returned `'Our Own Push Name'`."""
@@ -89,17 +89,17 @@ class TestTheOrder(unittest.TestCase):
         # `username`, so unlike `chats.display_name` it cannot hold our own name.
         self.assertEqual(
             _resolve_chat_name(row(chats_display_name="Our Own Push Name",
-                                   chats_username="lorenauchoffen")),
-            "lorenauchoffen")
+                                   chats_username="example.handle")),
+            "example.handle")
 
     def test_the_chat_display_name_is_the_last_NAME_and_still_beats_a_number(self):
         # Live: no contact row name at all, and the chat column holds a handle —
         # A `@handle` in the chat column is the only name there is — so a number
         # must not win here.
         self.assertEqual(
-            _resolve_chat_name(row(jid="5491155554444@s.whatsapp.net",
+            _resolve_chat_name(row(jid="12025550142@s.whatsapp.net",
                                    chats_display_name="@theirhandle",
-                                   contact_pn="5491155554444")),
+                                   contact_pn="12025550142")),
             "@theirhandle")
 
 
@@ -128,7 +128,7 @@ class TestOtherChatTypes(unittest.TestCase):
             _resolve_chat_name(row(chat_type="group", jid="120363123456789012@g.us",
                                    chats_display_name="Test Group",
                                    contact_push_name="not a group name",
-                                   contact_pn="5491155554444")),
+                                   contact_pn="12025550142")),
             "Test Group")
 
     def test_an_incoming_member_push_name_does_not_leak_into_a_group_name(self):

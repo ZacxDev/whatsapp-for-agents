@@ -69,12 +69,12 @@ APPROVAL_TOKEN_ENV = "WHATSAPP_APPROVAL_TOKEN"
 # while it is still a draft, and the length is part of what the digest covers.
 # --------------------------------------------------------------------------- #
 #: A normal reply's ceiling, in characters. CALIBRATED, NOT GUESSED — measured
-#: over the operator's own 815 sent messages with prose: median 17 chars, p90 72,
-#: p95 114, p99 257, and only 4/815 (0.5%) over 300. So 300 is his p99.5: a body
-#: above it is not a shorter version of how he writes, it is a different medium.
+#: over a real sample of sent messages with prose: typical replies are a few
+#: dozen characters and only a fraction of a percent run over 300. A body above
+#: it is not a shorter version of how a person writes, it is a different medium.
 MAX_BODY_CHARS = 300
 #: When the body is a cover note for an attachment it must be much shorter —
-#: his p95 is 114 chars, so 150 keeps a cover note inside his normal range.
+#: 150 keeps a cover note inside the normal range of a reply.
 MAX_COVER_NOTE_CHARS = 150
 #: Per-draft attachment cap: bounds a Postgres row and one non-streamed body.
 MAX_DRAFT_ATTACHMENT_BYTES = 8 * 1024 * 1024

@@ -17,10 +17,10 @@ import _wa_parse as P  # noqa: E402
 class TestJid(unittest.TestCase):
     def test_strips_device_and_agent_suffix(self):
         # whatsmeow reports device-qualified addresses on sync echoes.
-        self.assertEqual(P.normalize_jid("5491155554444.0:52@s.whatsapp.net"),
-                         "5491155554444@s.whatsapp.net")
-        self.assertEqual(P.normalize_jid("5491155554444:12@s.whatsapp.net"),
-                         "5491155554444@s.whatsapp.net")
+        self.assertEqual(P.normalize_jid("12025550142.0:52@s.whatsapp.net"),
+                         "12025550142@s.whatsapp.net")
+        self.assertEqual(P.normalize_jid("12025550142:12@s.whatsapp.net"),
+                         "12025550142@s.whatsapp.net")
 
     def test_group_jid_is_untouched(self):
         # Group JIDs contain '-' and no '.', so the agent-id rule must not fire.
@@ -31,7 +31,7 @@ class TestJid(unittest.TestCase):
         self.assertEqual(P.normalize_jid("123456789012345@lid"), "123456789012345@lid")
 
     def test_kinds(self):
-        self.assertEqual(P.jid_kind("5491155554444@s.whatsapp.net"), "pn")
+        self.assertEqual(P.jid_kind("12025550142@s.whatsapp.net"), "pn")
         self.assertEqual(P.jid_kind("123456789012345@lid"), "lid")
         self.assertEqual(P.jid_kind("120363123456789012@g.us"), "group")
         self.assertEqual(P.jid_kind("status@broadcast"), "broadcast")
@@ -39,7 +39,7 @@ class TestJid(unittest.TestCase):
         self.assertEqual(P.jid_kind(None), "unknown")
 
     def test_chat_type(self):
-        self.assertEqual(P.chat_type("5491155554444@s.whatsapp.net"), "dm")
+        self.assertEqual(P.chat_type("12025550142@s.whatsapp.net"), "dm")
         self.assertEqual(P.chat_type("123456789012345@lid"), "dm")
         self.assertEqual(P.chat_type("120363123456789012@g.us"), "group")
         self.assertEqual(P.chat_type("status@broadcast"), "broadcast")
@@ -49,8 +49,8 @@ class TestIdentity(unittest.TestCase):
     """The LID/PN dual-address rule. This is the module's highest-risk area."""
 
     def test_pn_only(self):
-        got = P.identity_from_info({"Sender": "5491155554444@s.whatsapp.net"})
-        self.assertEqual(got, {"pn": "5491155554444", "lid": None})
+        got = P.identity_from_info({"Sender": "12025550142@s.whatsapp.net"})
+        self.assertEqual(got, {"pn": "12025550142", "lid": None})
 
     def test_lid_only(self):
         got = P.identity_from_info({"Sender": "123456789012345@lid"})
@@ -59,20 +59,20 @@ class TestIdentity(unittest.TestCase):
     def test_dual_address_yields_both_so_the_db_can_merge(self):
         got = P.identity_from_info({
             "Sender": "123456789012345@lid",
-            "SenderAlt": "5491155554444@s.whatsapp.net",
+            "SenderAlt": "12025550142@s.whatsapp.net",
         })
-        self.assertEqual(got, {"pn": "5491155554444", "lid": "123456789012345"})
+        self.assertEqual(got, {"pn": "12025550142", "lid": "123456789012345"})
 
     def test_dual_address_other_order(self):
         got = P.identity_from_info({
-            "Sender": "5491155554444@s.whatsapp.net",
+            "Sender": "12025550142@s.whatsapp.net",
             "SenderAlt": "123456789012345@lid",
         })
-        self.assertEqual(got, {"pn": "5491155554444", "lid": "123456789012345"})
+        self.assertEqual(got, {"pn": "12025550142", "lid": "123456789012345"})
 
     def test_group_message_uses_participant_when_sender_is_absent(self):
-        got = P.identity_from_info({"Participant": "5491155554444@s.whatsapp.net"})
-        self.assertEqual(got["pn"], "5491155554444")
+        got = P.identity_from_info({"Participant": "12025550142@s.whatsapp.net"})
+        self.assertEqual(got["pn"], "12025550142")
 
     def test_no_identity_at_all_is_not_an_error(self):
         self.assertEqual(P.identity_from_info({}), {"pn": None, "lid": None})
@@ -228,10 +228,10 @@ class TestFromWebMessage(unittest.TestCase):
                 "messageTimestamp": timestamp}
 
     def test_dm_inbound_attributes_the_peer(self):
-        got = P.from_web_message(self.wmi(chat="5491155554444@s.whatsapp.net"))
+        got = P.from_web_message(self.wmi(chat="12025550142@s.whatsapp.net"))
         info = got["event"]["Info"]
-        self.assertEqual(info["Chat"], "5491155554444@s.whatsapp.net")
-        self.assertEqual(info["Sender"], "5491155554444@s.whatsapp.net")
+        self.assertEqual(info["Chat"], "12025550142@s.whatsapp.net")
+        self.assertEqual(info["Sender"], "12025550142@s.whatsapp.net")
         self.assertFalse(info["IsFromMe"])
 
     def test_group_inbound_attributes_the_participant(self):
@@ -244,13 +244,13 @@ class TestFromWebMessage(unittest.TestCase):
     def test_outbound_history_row_gets_NO_sender_rather_than_the_recipient(self):
         # The trap this guards: `Chat` is the PEER, so using it as the sender would
         # name the recipient as the author of a message the account sent.
-        got = P.from_web_message(self.wmi(chat="5491155554444@s.whatsapp.net", from_me=True))
+        got = P.from_web_message(self.wmi(chat="12025550142@s.whatsapp.net", from_me=True))
         self.assertNotIn("Sender", got["event"]["Info"])
         self.assertTrue(got["event"]["Info"]["IsFromMe"])
 
     def test_outbound_row_uses_the_account_when_supplied(self):
         got = P.from_web_message(
-            self.wmi(chat="5491155554444@s.whatsapp.net", from_me=True),
+            self.wmi(chat="12025550142@s.whatsapp.net", from_me=True),
             account_jid="19990000003@s.whatsapp.net")
         self.assertEqual(got["event"]["Info"]["Sender"], "19990000003@s.whatsapp.net")
 

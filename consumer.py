@@ -401,7 +401,7 @@ class Ingest:
         data survives for a later re-parse — which is exactly what happened: the
         first parser read the wrong level (`event.conversations` instead of
         `event.Data.conversations`) and reported 0 messages for payloads that in
-        fact carried 3,755. Nothing was lost, because this stored the raw JSON.
+        fact carried thousands. Nothing was lost, because this stored the raw JSON.
         """
         parsed, message_cnt, error, _merges = self._ingest_history_conversations(
             payload, account_jid=account_jid)

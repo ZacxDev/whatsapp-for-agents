@@ -130,11 +130,10 @@ Two structural traps the code carries deliberately:
 
 ## The defect this repo fixes: `chats.display_name` can be *your own* name
 
-> 🔴 **Measured on a real archive of 103 DMs: only 13 were named by the old rule,
-> and 2 of those names were wrong.** The busiest chat in that archive — 1,207
-> messages — was labelled with the **owner's own name**, and a 42-in/42-out chat
-> whose counterpart's own messages name them something else was labelled with the
-> owner's name too.
+> 🔴 **Measured on a real archive: the old rule named few DMs, and some of those
+> names were wrong.** A busy chat was labelled with the **account owner's own push
+> name**, and so was a two-way chat whose counterpart's own messages name them
+> something else.
 
 The mechanism: `consumer._handle_message()` stamps `chats.display_name` from the
 **sender's** `PushName`. On a DM, it writes that name onto the **chat**
